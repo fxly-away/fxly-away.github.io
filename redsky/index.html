@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Red Sky</title>
+<meta name="description" content="Red Sky - a game in development by Jocke (SaltyMiku). Coming soon.">
+<meta name="theme-color" content="#1a0d0d">
+<style>
+  /* ---------- Theme: original layout, recoloured for Red Sky ---------- */
+  :root {
+    --background-color: #161012;
+    --foreground-color: #FFFFFF;
+    --accent-color: #d6332b;        /* main red */
+    --accent-light: #ff7a45;        /* ember orange, for gradients/glow */
+    --description-text-color: #8f8486;
+    --card: rgba(255, 255, 255, 0.04);
+    --border: rgba(255, 255, 255, 0.08);
+    --radius: 16px;
+    --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body { height: 100%; }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--foreground-color);
+    background:
+      radial-gradient(ellipse 110% 60% at 50% -15%, rgba(214, 51, 43, 0.45), transparent 65%),
+      radial-gradient(ellipse 70% 40% at 50% 105%, rgba(255, 122, 69, 0.22), transparent 70%),
+      linear-gradient(to bottom, #2a1214 0%, var(--background-color) 55%);
+    background-attachment: fixed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 20px 160px;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* Faint scanlines, like an old transmission */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(to bottom, rgba(255,255,255,0.025) 0 1px, transparent 1px 4px);
+    mask-image: radial-gradient(ellipse at center, #000 35%, transparent 80%);
+    pointer-events: none;
+  }
+
+  /* Drifting embers */
+  .embers { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+  .embers i {
+    position: absolute;
+    bottom: -10px;
+    width: 3px; height: 3px;
+    border-radius: 50%;
+    background: var(--accent-light);
+    box-shadow: 0 0 8px var(--accent-light);
+    opacity: 0;
+    animation: ember linear infinite;
+  }
+  .embers i:nth-child(1)  { left: 8%;  animation-duration: 11s; animation-delay: 0s; }
+  .embers i:nth-child(2)  { left: 19%; animation-duration: 14s; animation-delay: 3s; }
+  .embers i:nth-child(3)  { left: 31%; animation-duration: 9s;  animation-delay: 6s; }
+  .embers i:nth-child(4)  { left: 44%; animation-duration: 13s; animation-delay: 1s; }
+  .embers i:nth-child(5)  { left: 57%; animation-duration: 10s; animation-delay: 4s; }
+  .embers i:nth-child(6)  { left: 68%; animation-duration: 15s; animation-delay: 2s; }
+  .embers i:nth-child(7)  { left: 79%; animation-duration: 12s; animation-delay: 7s; }
+  .embers i:nth-child(8)  { left: 91%; animation-duration: 10s; animation-delay: 5s; }
+  .embers i:nth-child(9)  { left: 25%; animation-duration: 16s; animation-delay: 9s; }
+  .embers i:nth-child(10) { left: 73%; animation-duration: 12s; animation-delay: 10s; }
+  @keyframes ember {
+    0%   { transform: translate(0, 0); opacity: 0; }
+    10%  { opacity: 0.9; }
+    100% { transform: translate(40px, -95vh); opacity: 0; }
+  }
+
+  /* Ridge line on the horizon */
+  .horizon {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    height: 150px;
+    pointer-events: none;
+  }
+  .horizon svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+  main {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    text-align: center;
+    animation: rise 0.9s ease-out both;
+  }
+  @keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+
+  /* Targeting reticle */
+  .reticle {
+    width: 64px; height: 64px;
+    margin: 0 auto 28px;
+    display: grid; place-items: center;
+    border-radius: 18px;
+    background: rgba(214, 51, 43, 0.15);
+    border: 1px solid rgba(214, 51, 43, 0.45);
+    box-shadow: 0 0 40px rgba(214, 51, 43, 0.3);
+  }
+  .reticle svg { width: 34px; height: 34px; stroke: var(--accent-light); animation: scan 6s ease-in-out infinite; }
+  @keyframes scan {
+    0%, 100% { transform: rotate(0deg); }
+    40%      { transform: rotate(45deg); }
+    50%      { transform: rotate(45deg) scale(0.9); }
+  }
+
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--mono);
+    font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--accent-light);
+    padding: 6px 12px;
+    border: 1px solid rgba(214, 51, 43, 0.5);
+    border-radius: 999px;
+    background: rgba(214, 51, 43, 0.1);
+    margin-bottom: 20px;
+  }
+  .badge .dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--accent-color);
+    box-shadow: 0 0 10px var(--accent-color);
+    animation: pulse 1.6s ease-in-out infinite;
+  }
+  @keyframes pulse { 50% { opacity: 0.25; } }
+
+  h1 {
+    font-size: clamp(2.8rem, 10vw, 4.6rem);
+    line-height: 1;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  h1 span {
+    background: linear-gradient(180deg, var(--accent-light), var(--accent-color) 70%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 24px rgba(214, 51, 43, 0.45));
+  }
+
+  .tagline {
+    margin-top: 18px;
+    color: var(--description-text-color);
+    font-size: 1.05rem;
+    line-height: 1.7;
+  }
+  .tagline em { color: var(--foreground-color); font-style: normal; }
+
+  /* Transmission readout */
+  .readout {
+    margin: 28px auto 0;
+    max-width: 380px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid var(--border);
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    text-align: left;
+    color: var(--description-text-color);
+    line-height: 1.9;
+  }
+  .readout div { display: flex; justify-content: space-between; gap: 16px; }
+  .readout b { color: var(--foreground-color); font-weight: 500; }
+  .readout .warn { color: var(--accent-light); }
+  .readout .cursor::after { content: "_"; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .socials {
+    margin-top: 36px;
+    display: flex;
+    justify-content: center;
+  }
+  .socials .social { min-width: 220px; }
+
+  .social {
+    display: flex; align-items: center; gap: 12px;
+    padding: 14px 16px;
+    border-radius: var(--radius);
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--foreground-color);
+    text-decoration: none;
+    text-align: left;
+    transition: transform 0.2s, border-color 0.2s, background 0.2s, box-shadow 0.2s;
+  }
+  .social:hover, .social:focus-visible {
+    transform: translateY(-3px);
+    border-color: var(--accent-color);
+    background: rgba(214, 51, 43, 0.12);
+    box-shadow: 0 10px 30px -10px var(--accent-color);
+    outline: none;
+  }
+  .social svg { width: 22px; height: 22px; flex-shrink: 0; fill: currentColor; transition: color 0.2s; }
+  .social:hover svg { color: var(--accent-light); }
+  .social .label { font-weight: 600; font-size: 0.95rem; }
+  .social .handle { font-family: var(--mono); font-size: 0.72rem; color: var(--description-text-color); }
+
+  footer {
+    margin-top: 44px;
+    font-size: 0.8rem;
+    color: var(--description-text-color);
+  }
+  footer strong { color: var(--foreground-color); font-weight: 600; }
+  footer a { color: var(--accent-light); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .embers { display: none; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="embers" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+  <main>
+    <div class="reticle" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round">
+        <circle cx="12" cy="12" r="7"/>
+        <circle cx="12" cy="12" r="1.2"/>
+        <line x1="12" y1="1.5" x2="12" y2="5"/>
+        <line x1="12" y1="19" x2="12" y2="22.5"/>
+        <line x1="1.5" y1="12" x2="5" y2="12"/>
+        <line x1="19" y1="12" x2="22.5" y2="12"/>
+      </svg>
+    </div>
+
+    <div class="badge"><span class="dot"></span>Signal intercepted &middot; In development</div>
+
+    <h1><span>Red Sky</span></h1>
+
+    <p class="tagline">
+      The sky turned red, and <em>something is still moving</em> down there.<br>
+      Rebuilt from the wreckage of an <em>old forgotten project</em>.
+    </p>
+
+    <div class="readout" aria-label="Status">
+      <div><span>STATUS</span><b>IN DEVELOPMENT</b></div>
+      <div><span>ENGINE</span><b>ONLINE</b></div>
+      <div><span>OBJECTIVE</span><b class="warn">ESCAPE</b></div>
+      <div><span>RELEASE</span><b class="cursor">CLASSIFIED</b></div>
+    </div>
+
+    <nav class="socials" aria-label="Social links">
+
+      <a class="social" href="https://x.com/SaltyMikuu" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 1.2h3.68l-8.04 9.19L24 22.8h-7.4l-5.8-7.58-6.63 7.58H.48l8.6-9.83L0 1.2h7.59l5.24 6.93 6.07-6.93Zm-1.29 19.4h2.04L6.48 3.27H4.3L17.61 20.6Z"/></svg>
+        <div><div class="label">X / Twitter</div><div class="handle">@SaltyMikuu</div></div>
+      </a>
+    </nav>
+
+    <footer>A <a href="/">Project Anchorage</a> game &middot; Website owned by <strong>Jocke</strong> (SaltyMiku) &middot; &copy; <span id="year">2026</span></footer>
+  </main>
+
+  <div class="horizon" aria-hidden="true">
+    <svg viewBox="0 0 1440 150" preserveAspectRatio="none">
+      <path fill="rgba(214,51,43,0.10)" d="M0 92 L90 70 L170 84 L260 52 L340 76 L430 60 L520 88 L610 66 L700 80 L790 46 L880 74 L960 62 L1050 86 L1140 58 L1230 78 L1320 64 L1440 82 V150 H0Z"/>
+      <path fill="#0f0a0b" d="M0 118 L120 104 L210 114 L300 96 L400 112 L520 100 L640 116 L760 102 L860 112 L980 94 L1100 110 L1220 100 L1340 114 L1440 106 V150 H0Z"/>
+    </svg>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
