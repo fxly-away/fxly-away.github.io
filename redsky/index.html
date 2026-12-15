@@ -22,7 +22,7 @@
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
-  html, body { height: 100%; }
+  html { min-height: 100%; background: var(--background-color); }
 
   body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -33,9 +33,10 @@
       linear-gradient(to bottom, #2a1214 0%, var(--background-color) 55%);
     background-attachment: fixed;
     display: flex;
-    align-items: center;
+    min-height: 100vh;
+    align-items: flex-start;
     justify-content: center;
-    padding: 32px 20px 160px;
+    padding: 64px 20px 180px;
     overflow-x: hidden;
     position: relative;
   }
@@ -89,6 +90,7 @@
 
   main {
     position: relative;
+    z-index: 1;   /* content sits above the fixed ridge and embers */
     width: 100%;
     max-width: 600px;
     text-align: center;
@@ -205,6 +207,57 @@
   .social .label { font-weight: 600; font-size: 0.95rem; }
   .social .handle { font-family: var(--mono); font-size: 0.72rem; color: var(--description-text-color); }
 
+  /* ---------- News, read from news.md (same file the game uses) ---------- */
+  .news-section { margin-top: 48px; text-align: left; }
+  .news-section[hidden] { display: none; }
+  .section-title {
+    display: flex; align-items: center; gap: 12px;
+    font-family: var(--mono);
+    font-size: 12px; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--accent-light);
+    margin-bottom: 16px;
+  }
+  .section-title::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+
+  .news { list-style: none; display: grid; gap: 12px; }
+  .news-item {
+    padding: 18px 20px;
+    border-radius: var(--radius);
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent-color);
+  }
+  .news-item time { font-family: var(--mono); font-size: 0.75rem; color: var(--accent-light); }
+  .news-item h3 { margin-top: 6px; font-size: 1.05rem; font-weight: 600; }
+  .news-item p { margin-top: 6px; color: var(--description-text-color); font-size: 0.92rem; line-height: 1.6; }
+  .news-item strong { color: var(--foreground-color); font-weight: 600; }
+  .news-item code { font-family: var(--mono); font-size: 0.85em; }
+  .news-item a { color: var(--accent-light); text-decoration: none; }
+  .news-item a:hover { text-decoration: underline; }
+  .news-item details { margin-top: 10px; }
+  .news-item summary {
+    cursor: pointer;
+    font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--accent-light);
+    list-style: none;
+  }
+  .news-item summary::-webkit-details-marker { display: none; }
+  .news-item summary::before { content: "+\00a0"; }
+  .news-item details[open] summary::before { content: "\2212\00a0"; }
+  .news-item summary .less, .news-item details[open] summary .more { display: none; }
+  .news-item details[open] summary .less { display: inline; }
+  .news-item h4 {
+    margin-top: 16px;
+    font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--foreground-color);
+  }
+  .news-item ul {
+    margin-top: 6px; padding-left: 18px;
+    color: var(--description-text-color);
+    font-size: 0.9rem; line-height: 1.65;
+  }
+  .news-item li::marker { color: var(--accent-color); }
+
   footer {
     margin-top: 44px;
     font-size: 0.8rem;
@@ -260,6 +313,12 @@
       </a>
     </nav>
 
+    <section class="news-section" aria-labelledby="news-title" hidden>
+      <!-- Filled automatically from news.md in this folder (the same file the game's news feed reads). -->
+      <h2 class="section-title" id="news-title">Transmissions</h2>
+      <ul class="news"></ul>
+    </section>
+
     <footer>A <a href="/">Project Anchorage</a> game &middot; Website owned by <strong>Jocke</strong> (SaltyMiku) &middot; &copy; <span id="year">2026</span></footer>
   </main>
 
@@ -272,6 +331,78 @@
 
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
+    /* ---------- News from news.md ----------
+       Format the game uses:
+         ## Title | YYYY-MM-DD
+         One-line summary
+         ### Section
+         - bullet with **bold**
+       Each "## " heading starts a new post. Newest post is shown opened. */
+    (function () {
+      const section = document.querySelector(".news-section");
+      const list = section && section.querySelector(".news");
+      if (!list || !window.fetch) return;
+
+      const MONTHS = ["January","February","March","April","May","June","July",
+                      "August","September","October","November","December"];
+      const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      const inline = s => esc(s)
+        .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+        .replace(/(^|[^*])\*([^*]+?)\*/g, "$1<em>$2</em>")
+        .replace(/`([^`]+?)`/g, "<code>$1</code>")
+        .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+|\/[^)\s]*)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+      const prettyDate = iso => {
+        const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+        return m ? (+m[3]) + " " + MONTHS[+m[2] - 1] + " " + m[1] : iso;
+      };
+
+      function parse(md) {
+        const posts = [];
+        let post = null, inList = false;
+        for (const raw of md.replace(/\r\n?/g, "\n").split("\n")) {
+          const line = raw.trim();
+          if (line.startsWith("## ")) {
+            const parts = line.slice(3).split("|");
+            post = { title: parts[0].trim(), date: (parts[1] || "").trim(), summary: "", body: "" };
+            posts.push(post); inList = false;
+            continue;
+          }
+          if (!post) continue;
+          if (line.startsWith("- ") || line.startsWith("* ")) {
+            if (!inList) { post.body += "<ul>"; inList = true; }
+            post.body += "<li>" + inline(line.slice(2)) + "</li>";
+            continue;
+          }
+          if (inList) { post.body += "</ul>"; inList = false; }
+          if (!line) continue;
+          if (line.startsWith("### ")) post.body += "<h4>" + inline(line.slice(4)) + "</h4>";
+          else if (!post.summary && !post.body) post.summary = inline(line);
+          else post.body += "<p>" + inline(line) + "</p>";
+        }
+        if (inList && post) post.body += "</ul>";
+        return posts;
+      }
+
+      fetch("/redsky/news.md", { cache: "no-cache" })
+        .then(r => r.ok ? r.text() : Promise.reject(r.status))
+        .then(md => {
+          const posts = parse(md).sort((a, b) => b.date.localeCompare(a.date));
+          if (!posts.length) return;
+          posts.forEach((p, i) => {
+            const li = document.createElement("li");
+            li.className = "news-item";
+            li.innerHTML =
+              (p.date ? '<time datetime="' + esc(p.date) + '">' + prettyDate(p.date) + "</time>" : "") +
+              "<h3>" + inline(p.title) + "</h3>" +
+              (p.summary ? "<p>" + p.summary + "</p>" : "") +
+              (p.body ? "<details" + (i === 0 ? " open" : "") + '><summary><span class="more">Read the full update</span><span class="less">Show less</span></summary>' +
+                        p.body + "</details>" : "");
+            list.appendChild(li);
+          });
+          section.hidden = false;
+        })
+        .catch(() => { /* no news file: the section just stays hidden */ });
+    })();
   </script>
 </body>
 </html>
