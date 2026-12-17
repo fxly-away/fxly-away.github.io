@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Project Anchorage</title>
-<meta name="description" content="Project Anchorage - games and projects by Jocke (SaltyMiku). News, projects and socials.">
+<meta name="description" content="Project Anchorage - games and projects by Jocke (SaltyMiku).">
 <meta name="theme-color" content="#212121">
 <style>
   /* ---------- Theme: original Project Anchorage colours ---------- */
@@ -38,8 +38,9 @@
       var(--background-color);
     background-attachment: fixed;
     display: flex;
+    align-items: center;
     justify-content: center;
-    padding: 72px 20px 180px;
+    padding: 48px 20px 160px;
     overflow-x: hidden;
     position: relative;
   }
@@ -208,66 +209,6 @@
   .project .arrow { color: var(--description-text-color); font-size: 1.2rem; transition: transform 0.2s, color 0.2s; }
   .project:hover .arrow { transform: translateX(4px); color: var(--rs-ember); }
 
-  /* ---------- News ---------- */
-  .news { list-style: none; display: grid; gap: 12px; }
-
-  .news-item {
-    padding: 18px 20px;
-    border-radius: var(--radius);
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-left: 3px solid var(--accent-color);
-  }
-  .news-item time {
-    font-family: var(--mono);
-    font-size: 0.75rem;
-    color: var(--accent-light);
-  }
-  .news-item h3 { margin-top: 6px; font-size: 1.05rem; font-weight: 600; }
-  .news-item p { margin-top: 6px; color: var(--description-text-color); font-size: 0.92rem; line-height: 1.6; }
-  .news-item a { color: var(--accent-light); text-decoration: none; }
-  .news-item a:hover { text-decoration: underline; }
-
-  /* Posts loaded from redsky/news.md (the same file the game reads) */
-  .news-item.rs { border-left-color: var(--rs-red); }
-  .news-item.rs time { color: var(--rs-ember); }
-  .news-item .tag {
-    display: inline-block;
-    margin-left: 8px;
-    font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase;
-    color: var(--rs-ember);
-    padding: 2px 8px;
-    border: 1px solid rgba(214, 51, 43, 0.5);
-    border-radius: 999px;
-    vertical-align: 1px;
-  }
-  .news-item strong { color: var(--foreground-color); font-weight: 600; }
-  .news-item code { font-family: var(--mono); font-size: 0.85em; }
-  .news-item details { margin-top: 10px; }
-  .news-item summary {
-    cursor: pointer;
-    font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase;
-    color: var(--rs-ember);
-    list-style: none;
-  }
-  .news-item summary::-webkit-details-marker { display: none; }
-  .news-item summary::before { content: "+ "; }
-  .news-item details[open] summary::before { content: "\2212\00a0"; }
-  .news-item details[open] summary .more { display: none; }
-  .news-item summary .less { display: none; }
-  .news-item details[open] summary .less { display: inline; }
-  .news-item h4 {
-    margin-top: 16px;
-    font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase;
-    color: var(--foreground-color);
-  }
-  .news-item ul {
-    margin-top: 6px;
-    padding-left: 18px;
-    color: var(--description-text-color);
-    font-size: 0.9rem; line-height: 1.65;
-  }
-  .news-item li::marker { color: var(--rs-red); }
 
   footer {
     margin-top: 56px;
@@ -307,7 +248,7 @@
 
       <p class="tagline">
         Games and projects by Jocke.<br>
-        News, updates and what's coming next &mdash; all docked right here.
+        More is on the horizon &mdash; follow along below.
       </p>
 
       <nav class="socials" aria-label="Social links">
@@ -323,6 +264,7 @@
       </nav>
     </header>
 
+    <!-- PROJECTS: hidden for now. To show it again, delete this comment line and the END line below.
     <section aria-labelledby="projects-title">
       <h2 class="section-title" id="projects-title">Projects</h2>
 
@@ -345,31 +287,8 @@
         <span class="arrow" aria-hidden="true">&rarr;</span>
       </a>
     </section>
+    END PROJECTS -->
 
-    <section aria-labelledby="news-title">
-      <h2 class="section-title" id="news-title">News</h2>
-
-      <!--
-        Red Sky posts are loaded automatically from redsky/news.md
-        (the same file the game's news feed reads), so edit that file for game news.
-
-        For a general Project Anchorage post, copy one <li class="news-item"> block below.
-        The datetime="" attribute must be YYYY-MM-DD; posts are sorted newest first.
-      -->
-      <ul class="news">
-        <li class="news-item">
-          <time datetime="2026-12-02">2 December 2026</time>
-          <h3>Red Sky has a teaser page</h3>
-          <p>Something is coming. Take a look at the <a href="/redsky/">Red Sky teaser</a> &mdash; that's all we can say for now.</p>
-        </li>
-
-        <li class="news-item">
-          <time datetime="2026-12-02">2 December 2026</time>
-          <h3>New socials</h3>
-          <p>Project Anchorage now has its own channels. Follow <a href="https://www.youtube.com/@ProjectAnchorage" target="_blank" rel="noopener">@ProjectAnchorage on YouTube</a> and <a href="https://x.com/ProjectAnchorage" target="_blank" rel="noopener">on X</a> for updates.</p>
-        </li>
-      </ul>
-    </section>
 
     <footer>Website owned by <strong>Jocke</strong> (SaltyMiku) &middot; &copy; <span id="year">2026</span></footer>
   </main>
@@ -387,92 +306,6 @@
 
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
-
-    /* ---------- Red Sky news, read from redsky/news.md ----------
-       Format the game uses:
-         ## Title | YYYY-MM-DD
-         One-line summary
-         ### Section
-         - bullet with **bold**
-       Each "## " heading starts a new post. */
-    (function () {
-      const list = document.querySelector(".news");
-      if (!list || !window.fetch) return;
-
-      const MONTHS = ["January","February","March","April","May","June","July",
-                      "August","September","October","November","December"];
-
-      function esc(s) {
-        return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-      }
-      function inline(s) {
-        return esc(s)
-          .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
-          .replace(/(^|[^*])\*([^*]+?)\*/g, "$1<em>$2</em>")
-          .replace(/`([^`]+?)`/g, "<code>$1</code>")
-          .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+|\/[^)\s]*)\)/g,
-                   '<a href="$2" target="_blank" rel="noopener">$1</a>');
-      }
-      function prettyDate(iso) {
-        const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
-        return m ? (+m[3]) + " " + MONTHS[+m[2] - 1] + " " + m[1] : iso;
-      }
-
-      function parse(md) {
-        const posts = [];
-        let post = null, ul = null;
-        for (const raw of md.replace(/\r\n?/g, "\n").split("\n")) {
-          const line = raw.trim();
-          if (line.startsWith("## ")) {
-            const parts = line.slice(3).split("|");
-            post = { title: parts[0].trim(), date: (parts[1] || "").trim(), summary: "", body: "" };
-            posts.push(post); ul = null;
-            continue;
-          }
-          if (!post) continue;
-          if (line.startsWith("- ") || line.startsWith("* ")) {
-            if (!ul) { post.body += "<ul>"; ul = true; }
-            post.body += "<li>" + inline(line.slice(2)) + "</li>";
-            continue;
-          }
-          if (ul) { post.body += "</ul>"; ul = null; }
-          if (!line) continue;
-          if (line.startsWith("### ")) post.body += "<h4>" + inline(line.slice(4)) + "</h4>";
-          else if (!post.summary && !post.body) post.summary = inline(line);
-          else post.body += "<p>" + inline(line) + "</p>";
-        }
-        if (ul && post) post.body += "</ul>";
-        return posts;
-      }
-
-      function render(p) {
-        const li = document.createElement("li");
-        li.className = "news-item rs";
-        li.innerHTML =
-          (p.date ? '<time datetime="' + esc(p.date) + '">' + prettyDate(p.date) + "</time>" : "") +
-          '<span class="tag">Red Sky</span>' +
-          "<h3>" + inline(p.title) + "</h3>" +
-          (p.summary ? "<p>" + p.summary + "</p>" : "") +
-          (p.body ? '<details><summary><span class="more">Read the full update</span><span class="less">Show less</span></summary>' +
-                    p.body + "</details>" : "");
-        return li;
-      }
-
-      fetch("/redsky/news.md", { cache: "no-cache" })
-        .then(r => r.ok ? r.text() : Promise.reject(r.status))
-        .then(md => {
-          parse(md).forEach(p => list.appendChild(render(p)));
-          // newest first across hand-written and news.md posts
-          const items = [...list.children];
-          items.sort((a, b) => {
-            const da = a.querySelector("time")?.getAttribute("datetime") || "";
-            const db = b.querySelector("time")?.getAttribute("datetime") || "";
-            return db.localeCompare(da);
-          });
-          items.forEach(li => list.appendChild(li));
-        })
-        .catch(() => { /* if the file can't be loaded, the hand-written posts still show */ });
-    })();
   </script>
 </body>
 </html>

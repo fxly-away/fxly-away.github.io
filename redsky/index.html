@@ -4,27 +4,34 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Red Sky</title>
-<meta name="description" content="Red Sky - a game in development by Jocke (SaltyMiku). Coming soon.">
+<meta name="description" content="Red Sky - A New Beginning. A Project Anchorage game by Jocke (SaltyMiku).">
+<!-- Hub is unlisted: keep it out of search engines. Remove this line when you want it found. -->
+<meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#1a0d0d">
 <style>
-  /* ---------- Theme: original layout, recoloured for Red Sky ---------- */
+  /* ---------- Theme ---------- */
   :root {
     --background-color: #161012;
     --foreground-color: #FFFFFF;
-    --accent-color: #d6332b;        /* main red */
-    --accent-light: #ff7a45;        /* ember orange, for gradients/glow */
+    --accent-color: #d6332b;
+    --accent-light: #ff7a45;
     --description-text-color: #8f8486;
     --card: rgba(255, 255, 255, 0.04);
+    --panel: rgba(0, 0, 0, 0.25);
     --border: rgba(255, 255, 255, 0.08);
     --radius: 16px;
     --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+    --gold: #ffc24a;
+    --silver: #d7d2d4;
+    --bronze: #e08a52;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
-  html { min-height: 100%; background: var(--background-color); }
+  html { min-height: 100%; background: var(--background-color); scroll-behavior: smooth; }
 
   body {
+    min-height: 100vh;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     color: var(--foreground-color);
     background:
@@ -32,16 +39,10 @@
       radial-gradient(ellipse 70% 40% at 50% 105%, rgba(255, 122, 69, 0.22), transparent 70%),
       linear-gradient(to bottom, #2a1214 0%, var(--background-color) 55%);
     background-attachment: fixed;
-    display: flex;
-    min-height: 100vh;
-    align-items: flex-start;
-    justify-content: center;
-    padding: 64px 20px 180px;
     overflow-x: hidden;
-    position: relative;
   }
 
-  /* Faint scanlines, like an old transmission */
+  /* Faint scanlines */
   body::before {
     content: "";
     position: fixed;
@@ -54,10 +55,8 @@
   /* Drifting embers */
   .embers { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
   .embers i {
-    position: absolute;
-    bottom: -10px;
-    width: 3px; height: 3px;
-    border-radius: 50%;
+    position: absolute; bottom: -10px;
+    width: 3px; height: 3px; border-radius: 50%;
     background: var(--accent-light);
     box-shadow: 0 0 8px var(--accent-light);
     opacity: 0;
@@ -80,25 +79,141 @@
   }
 
   /* Ridge line on the horizon */
-  .horizon {
-    position: fixed;
-    left: 0; right: 0; bottom: 0;
-    height: 150px;
-    pointer-events: none;
-  }
+  .horizon { position: fixed; left: 0; right: 0; bottom: 0; height: 150px; pointer-events: none; }
   .horizon svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 
-  main {
-    position: relative;
-    z-index: 1;   /* content sits above the fixed ridge and embers */
-    width: 100%;
-    max-width: 600px;
-    text-align: center;
-    animation: rise 0.9s ease-out both;
+  /* ---------- Top bar ---------- */
+  .topbar {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(22, 16, 18, 0.72);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
   }
-  @keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+  .topbar-inner {
+    max-width: 1040px; margin: 0 auto;
+    display: flex; align-items: center; gap: 24px;
+    padding: 0 20px;
+    height: 60px;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none; color: var(--foreground-color);
+    font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.95rem;
+    white-space: nowrap;
+  }
+  .brand svg { width: 22px; height: 22px; stroke: var(--accent-light); }
+  .tabs { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; flex: 1; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tabs a {
+    font-family: var(--mono);
+    font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--description-text-color);
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 8px;
+    white-space: nowrap;
+    transition: color 0.2s, background 0.2s;
+  }
+  .tabs a:hover { color: var(--foreground-color); }
+  .tabs a[aria-current="page"] { color: var(--accent-light); background: rgba(214, 51, 43, 0.14); }
 
-  /* Targeting reticle */
+  /* ---------- Layout ---------- */
+  main {
+    position: relative; z-index: 1;
+    max-width: 1040px; margin: 0 auto;
+    padding: 48px 20px 200px;
+  }
+  .panel { animation: rise 0.6s ease-out both; }
+  .panel[hidden] { display: none; }
+  @keyframes rise { from { opacity: 0; transform: translateY(12px); } }
+
+  .narrow { max-width: 720px; margin: 0 auto; }
+
+  .page-head { text-align: center; margin-bottom: 36px; }
+  .page-head h2 {
+    font-size: clamp(1.8rem, 5vw, 2.6rem);
+    font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+  }
+  .page-head p { margin-top: 10px; color: var(--description-text-color); }
+
+  .grad {
+    background: linear-gradient(180deg, var(--accent-light), var(--accent-color) 70%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+
+  .section-title {
+    display: flex; align-items: center; gap: 12px;
+    font-family: var(--mono);
+    font-size: 12px; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--accent-light);
+    margin: 0 0 16px;
+  }
+  .section-title::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+  .section-title .aside { color: var(--description-text-color); letter-spacing: 0.06em; text-transform: none; order: 2; }
+  .section-title::after { order: 1; }
+
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--mono);
+    font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--accent-light);
+    padding: 6px 12px;
+    border: 1px solid rgba(214, 51, 43, 0.5);
+    border-radius: 999px;
+    background: rgba(214, 51, 43, 0.1);
+  }
+  .badge .dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--accent-color);
+    box-shadow: 0 0 10px var(--accent-color);
+    animation: pulse 1.6s ease-in-out infinite;
+  }
+  @keyframes pulse { 50% { opacity: 0.25; } }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-weight: 600; font-size: 0.95rem;
+    text-decoration: none;
+    color: var(--foreground-color);
+    background: var(--card);
+    border: 1px solid var(--border);
+    transition: transform 0.2s, border-color 0.2s, background 0.2s, box-shadow 0.2s;
+  }
+  .btn svg { width: 20px; height: 20px; fill: currentColor; }
+  .btn:hover, .btn:focus-visible {
+    transform: translateY(-2px);
+    border-color: var(--accent-color);
+    background: rgba(214, 51, 43, 0.12);
+    box-shadow: 0 10px 30px -10px var(--accent-color);
+    outline: none;
+  }
+  .btn.primary {
+    background: linear-gradient(180deg, #e2463a, #b9261f);
+    border-color: rgba(255, 122, 69, 0.5);
+    box-shadow: 0 8px 30px -10px var(--accent-color);
+  }
+  .btn.primary:hover { background: linear-gradient(180deg, #ef5446, #c52c24); }
+  .btn.disabled { pointer-events: none; opacity: 0.75; }
+  .btn.disabled .sub { font-family: var(--mono); font-size: 0.7rem; color: var(--accent-light); letter-spacing: 0.08em; text-transform: uppercase; }
+
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+  }
+
+  .link-more {
+    font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--accent-light); text-decoration: none;
+  }
+  .link-more:hover { text-decoration: underline; }
+
+  /* ---------- Home ---------- */
+  .hero { text-align: center; padding-top: 12px; }
   .reticle {
     width: 64px; height: 64px;
     margin: 0 auto 28px;
@@ -114,56 +229,41 @@
     40%      { transform: rotate(45deg); }
     50%      { transform: rotate(45deg) scale(0.9); }
   }
-
-  .badge {
-    display: inline-flex; align-items: center; gap: 8px;
-    font-family: var(--mono);
-    font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
-    color: var(--accent-light);
-    padding: 6px 12px;
-    border: 1px solid rgba(214, 51, 43, 0.5);
-    border-radius: 999px;
-    background: rgba(214, 51, 43, 0.1);
-    margin-bottom: 20px;
-  }
-  .badge .dot {
-    width: 7px; height: 7px; border-radius: 50%;
-    background: var(--accent-color);
-    box-shadow: 0 0 10px var(--accent-color);
-    animation: pulse 1.6s ease-in-out infinite;
-  }
-  @keyframes pulse { 50% { opacity: 0.25; } }
-
-  h1 {
-    font-size: clamp(2.8rem, 10vw, 4.6rem);
+  .hero h1 {
+    margin-top: 20px;
+    font-size: clamp(3rem, 12vw, 6rem);
     line-height: 1;
     font-weight: 800;
     letter-spacing: 0.06em;
     text-transform: uppercase;
   }
-  h1 span {
+  .hero h1 span {
     background: linear-gradient(180deg, var(--accent-light), var(--accent-color) 70%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    filter: drop-shadow(0 0 24px rgba(214, 51, 43, 0.45));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 0 28px rgba(214, 51, 43, 0.5));
   }
-
+  .subtitle {
+    margin-top: 12px;
+    font-family: var(--mono);
+    font-size: 0.9rem; letter-spacing: 0.4em; text-transform: uppercase;
+    color: var(--foreground-color);
+    opacity: 0.85;
+  }
   .tagline {
-    margin-top: 18px;
+    margin: 18px auto 0;
+    max-width: 560px;
     color: var(--description-text-color);
-    font-size: 1.05rem;
-    line-height: 1.7;
+    font-size: 1.05rem; line-height: 1.7;
   }
   .tagline em { color: var(--foreground-color); font-style: normal; }
+  .cta { margin-top: 28px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
 
-  /* Transmission readout */
   .readout {
-    margin: 28px auto 0;
+    margin: 32px auto 0;
     max-width: 380px;
     padding: 14px 18px;
     border-radius: 12px;
-    background: rgba(0, 0, 0, 0.25);
+    background: var(--panel);
     border: 1px solid var(--border);
     font-family: var(--mono);
     font-size: 0.78rem;
@@ -177,58 +277,39 @@
   .readout .cursor::after { content: "_"; animation: blink 1s steps(1) infinite; }
   @keyframes blink { 50% { opacity: 0; } }
 
-  .socials {
-    margin-top: 36px;
-    display: flex;
-    justify-content: center;
+  .features {
+    margin-top: 64px;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
   }
-  .socials .social { min-width: 220px; }
-
-  .social {
-    display: flex; align-items: center; gap: 12px;
-    padding: 14px 16px;
-    border-radius: var(--radius);
-    background: var(--card);
-    border: 1px solid var(--border);
-    color: var(--foreground-color);
-    text-decoration: none;
-    text-align: left;
-    transition: transform 0.2s, border-color 0.2s, background 0.2s, box-shadow 0.2s;
-  }
-  .social:hover, .social:focus-visible {
-    transform: translateY(-3px);
-    border-color: var(--accent-color);
-    background: rgba(214, 51, 43, 0.12);
-    box-shadow: 0 10px 30px -10px var(--accent-color);
-    outline: none;
-  }
-  .social svg { width: 22px; height: 22px; flex-shrink: 0; fill: currentColor; transition: color 0.2s; }
-  .social:hover svg { color: var(--accent-light); }
-  .social .label { font-weight: 600; font-size: 0.95rem; }
-  .social .handle { font-family: var(--mono); font-size: 0.72rem; color: var(--description-text-color); }
-
-  /* ---------- News, read from news.md (same file the game uses) ---------- */
-  .news-section { margin-top: 48px; text-align: left; }
-  .news-section[hidden] { display: none; }
-  .section-title {
-    display: flex; align-items: center; gap: 12px;
-    font-family: var(--mono);
-    font-size: 12px; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase;
+  .feature { text-align: left; }
+  .feature .k {
+    font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase;
     color: var(--accent-light);
-    margin-bottom: 16px;
   }
-  .section-title::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+  .feature h3 { margin-top: 8px; font-size: 1.1rem; }
+  .feature p { margin-top: 6px; color: var(--description-text-color); font-size: 0.92rem; line-height: 1.6; }
 
+  .home-grid {
+    margin-top: 48px;
+    display: grid; grid-template-columns: 1.3fr 1fr; gap: 14px;
+    align-items: start;
+  }
+  .home-grid .card h3 { font-size: 1.1rem; margin-top: 6px; }
+  .home-grid .card p { color: var(--description-text-color); font-size: 0.92rem; line-height: 1.6; margin-top: 6px; }
+  .home-grid .card .link-more { display: inline-block; margin-top: 14px; }
+  .home-grid time { font-family: var(--mono); font-size: 0.75rem; color: var(--accent-light); }
+
+  /* ---------- News ---------- */
   .news { list-style: none; display: grid; gap: 12px; }
   .news-item {
     padding: 18px 20px;
     border-radius: var(--radius);
-    background: rgba(0, 0, 0, 0.25);
+    background: var(--panel);
     border: 1px solid var(--border);
     border-left: 3px solid var(--accent-color);
   }
   .news-item time { font-family: var(--mono); font-size: 0.75rem; color: var(--accent-light); }
-  .news-item h3 { margin-top: 6px; font-size: 1.05rem; font-weight: 600; }
+  .news-item h3 { margin-top: 6px; font-size: 1.1rem; font-weight: 600; }
   .news-item p { margin-top: 6px; color: var(--description-text-color); font-size: 0.92rem; line-height: 1.6; }
   .news-item strong { color: var(--foreground-color); font-weight: 600; }
   .news-item code { font-family: var(--mono); font-size: 0.85em; }
@@ -256,19 +337,148 @@
     color: var(--description-text-color);
     font-size: 0.9rem; line-height: 1.65;
   }
+  .news-item ul ul { margin-top: 2px; }
   .news-item li::marker { color: var(--accent-color); }
+  .news-footer { margin-top: 20px; text-align: center; }
 
+  .archive-index { list-style: none; margin-bottom: 28px; }
+  .archive-index li { display: flex; gap: 16px; padding: 8px 0; border-bottom: 1px dashed var(--border); }
+  .archive-index time { font-family: var(--mono); font-size: 0.78rem; color: var(--accent-light); min-width: 110px; }
+  .archive-index a { color: var(--foreground-color); text-decoration: none; }
+  .archive-index a:hover { color: var(--accent-light); }
+
+  /* ---------- Classes ---------- */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+  .unit {
+    position: relative;
+    padding: 20px;
+    border-radius: var(--radius);
+    background: var(--panel);
+    border: 1px solid var(--border);
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .unit:hover { border-color: rgba(214, 51, 43, 0.6); transform: translateY(-2px); }
+  .unit .role {
+    font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--accent-light);
+  }
+  .unit h3 { margin-top: 6px; font-size: 1.15rem; letter-spacing: 0.04em; }
+  .unit p { margin-top: 8px; color: var(--description-text-color); font-size: 0.9rem; line-height: 1.6; }
+  .unit .unlock {
+    display: inline-block; margin-top: 12px;
+    font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--description-text-color);
+    padding: 4px 8px; border: 1px solid var(--border); border-radius: 6px;
+  }
+  .unit ul { margin-top: 10px; padding-left: 16px; color: var(--description-text-color); font-size: 0.88rem; line-height: 1.6; }
+  .unit li::marker { color: var(--accent-color); }
+  .block + .block { margin-top: 48px; }
+
+  /* ---------- Media ---------- */
+  .trailer {
+    position: relative; aspect-ratio: 16 / 9;
+    border-radius: var(--radius); overflow: hidden;
+    border: 1px solid var(--border);
+    background: #000;
+  }
+  .trailer iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+  .shot {
+    display: block; aspect-ratio: 16 / 9;
+    border-radius: 12px; overflow: hidden;
+    border: 1px solid var(--border);
+    cursor: zoom-in; padding: 0; background: #000;
+  }
+  .shot img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s; }
+  .shot:hover img { transform: scale(1.04); }
+  .placeholder {
+    text-align: center;
+    padding: 56px 20px;
+    border: 1px dashed rgba(214, 51, 43, 0.4);
+    border-radius: var(--radius);
+    color: var(--description-text-color);
+    font-family: var(--mono); font-size: 0.85rem; letter-spacing: 0.06em;
+  }
+  .placeholder b { display: block; color: var(--accent-light); font-weight: 500; margin-bottom: 6px; letter-spacing: 0.14em; text-transform: uppercase; }
+
+  .lightbox {
+    position: fixed; inset: 0; z-index: 50;
+    background: rgba(10, 6, 7, 0.92);
+    display: grid; place-items: center;
+    padding: 24px;
+    cursor: zoom-out;
+  }
+  .lightbox[hidden] { display: none; }
+  .lightbox img { max-width: 100%; max-height: 100%; border-radius: 10px; box-shadow: 0 20px 80px rgba(0,0,0,0.6); }
+
+  /* ---------- Leaderboards ---------- */
+  .lb-tabs { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 20px; }
+  .lb-tabs button {
+    font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--description-text-color);
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 8px 16px;
+    cursor: pointer;
+    transition: color 0.2s, border-color 0.2s, background 0.2s;
+  }
+  .lb-tabs button:hover { color: var(--foreground-color); }
+  .lb-tabs button[aria-selected="true"] { color: var(--accent-light); border-color: rgba(214, 51, 43, 0.6); background: rgba(214, 51, 43, 0.12); }
+
+  .lb { list-style: none; display: grid; gap: 6px; }
+  .lb li {
+    display: grid; grid-template-columns: 48px 40px 1fr auto; align-items: center; gap: 14px;
+    padding: 10px 16px;
+    border-radius: 12px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+  }
+  .lb .rank { font-family: var(--mono); font-size: 0.95rem; color: var(--description-text-color); text-align: center; }
+  .lb .avatar { width: 40px; height: 40px; border-radius: 8px; background: rgba(255,255,255,0.06); object-fit: cover; }
+  .lb .name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .lb .name a { color: inherit; text-decoration: none; }
+  .lb .name a:hover { color: var(--accent-light); }
+  .lb .score { font-family: var(--mono); font-size: 1rem; color: var(--foreground-color); }
+  .lb li.r1 { border-color: rgba(255, 194, 74, 0.45); background: linear-gradient(90deg, rgba(255,194,74,0.10), var(--panel) 60%); }
+  .lb li.r2 { border-color: rgba(215, 210, 212, 0.35); }
+  .lb li.r3 { border-color: rgba(224, 138, 82, 0.4); }
+  .lb li.r1 .rank { color: var(--gold); font-weight: 700; }
+  .lb li.r2 .rank { color: var(--silver); font-weight: 700; }
+  .lb li.r3 .rank { color: var(--bronze); font-weight: 700; }
+  .lb-meta { margin-top: 14px; text-align: center; font-family: var(--mono); font-size: 0.72rem; color: var(--description-text-color); }
+
+  .lb.mini li { grid-template-columns: 28px 32px 1fr auto; padding: 8px 12px; gap: 10px; }
+  .lb.mini .avatar { width: 32px; height: 32px; }
+  .lb.mini .rank { font-size: 0.85rem; }
+
+  /* ---------- Footer ---------- */
   footer {
-    margin-top: 44px;
+    margin-top: 72px;
+    text-align: center;
     font-size: 0.8rem;
     color: var(--description-text-color);
+    line-height: 2;
   }
   footer strong { color: var(--foreground-color); font-weight: 600; }
   footer a { color: var(--accent-light); text-decoration: none; }
   footer a:hover { text-decoration: underline; }
 
+  @media (max-width: 760px) {
+    .topbar-inner { gap: 14px; }
+    .brand span { display: none; }
+    .features, .home-grid { grid-template-columns: 1fr; }
+    main { padding-top: 32px; }
+  }
+  @media (max-width: 480px) {
+    .lb li { grid-template-columns: 32px 34px 1fr auto; gap: 10px; padding: 8px 12px; }
+    .lb .avatar { width: 34px; height: 34px; }
+    .archive-index li { flex-direction: column; gap: 2px; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
+    html { scroll-behavior: auto; }
     .embers { display: none; }
   }
 </style>
@@ -277,50 +487,166 @@
 
   <div class="embers" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
-  <main>
-    <div class="reticle" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round">
-        <circle cx="12" cy="12" r="7"/>
-        <circle cx="12" cy="12" r="1.2"/>
-        <line x1="12" y1="1.5" x2="12" y2="5"/>
-        <line x1="12" y1="19" x2="12" y2="22.5"/>
-        <line x1="1.5" y1="12" x2="5" y2="12"/>
-        <line x1="19" y1="12" x2="22.5" y2="12"/>
-      </svg>
-    </div>
-
-    <div class="badge"><span class="dot"></span>Signal intercepted &middot; In development</div>
-
-    <h1><span>Red Sky</span></h1>
-
-    <p class="tagline">
-      The sky turned red, and <em>something is still moving</em> down there.<br>
-      Rebuilt from the wreckage of an <em>old forgotten project</em>.
-    </p>
-
-    <div class="readout" aria-label="Status">
-      <div><span>STATUS</span><b>IN DEVELOPMENT</b></div>
-      <div><span>ENGINE</span><b>ONLINE</b></div>
-      <div><span>OBJECTIVE</span><b class="warn">ESCAPE</b></div>
-      <div><span>RELEASE</span><b class="cursor">CLASSIFIED</b></div>
-    </div>
-
-    <nav class="socials" aria-label="Social links">
-
-      <a class="social" href="https://x.com/SaltyMikuu" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 1.2h3.68l-8.04 9.19L24 22.8h-7.4l-5.8-7.58-6.63 7.58H.48l8.6-9.83L0 1.2h7.59l5.24 6.93 6.07-6.93Zm-1.29 19.4h2.04L6.48 3.27H4.3L17.61 20.6Z"/></svg>
-        <div><div class="label">X / Twitter</div><div class="handle">@SaltyMikuu</div></div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#home" aria-label="Red Sky home">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="1.2"/>
+          <line x1="12" y1="1.5" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22.5"/>
+          <line x1="1.5" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22.5" y2="12"/>
+        </svg>
+        <span>Red Sky</span>
       </a>
-    </nav>
+      <nav class="tabs" aria-label="Sections">
+        <a href="#home">Home</a>
+        <a href="#news">News</a>
+        <a href="#classes">Classes</a>
+        <a href="#media">Media</a>
+        <a href="#leaderboards">Leaderboards</a>
+        <a href="#patch-notes">Patch notes</a>
+      </nav>
+    </div>
+  </header>
 
-    <section class="news-section" aria-labelledby="news-title" hidden>
-      <!-- Filled automatically from news.md in this folder (the same file the game's news feed reads). -->
-      <h2 class="section-title" id="news-title">Transmissions</h2>
-      <ul class="news"></ul>
+  <main>
+
+    <!-- ================= HOME ================= -->
+    <section class="panel" id="panel-home" data-tab="home">
+      <div class="hero">
+        <div class="reticle" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round">
+            <circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="1.2"/>
+            <line x1="12" y1="1.5" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22.5"/>
+            <line x1="1.5" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22.5" y2="12"/>
+          </svg>
+        </div>
+
+        <div class="badge"><span class="dot"></span>Signal intercepted &middot; In development</div>
+
+        <h1><span>Red Sky</span></h1>
+        <div class="subtitle">A New Beginning</div>
+
+        <p class="tagline">
+          The sky turned red, and <em>something is still moving</em> down there.<br>
+          Rebuilt from the wreckage of an <em>old forgotten project</em>.
+        </p>
+
+        <div class="cta">
+          <span id="steam-button"></span>
+          <a class="btn" href="#leaderboards">View leaderboards</a>
+        </div>
+
+        <div class="readout" aria-label="Status">
+          <div><span>STATUS</span><b>IN DEVELOPMENT</b></div>
+          <div><span>ENGINE</span><b>ONLINE</b></div>
+          <div><span>OBJECTIVE</span><b class="warn">ESCAPE</b></div>
+          <div><span>RELEASE</span><b class="cursor">CLASSIFIED</b></div>
+        </div>
+      </div>
+
+      <div class="features">
+        <div class="card feature">
+          <div class="k">Survival</div>
+          <h3>Hold the line</h3>
+          <p>Endless waves, a boss every 5th wave, air drops, turret bases and gates to build between fights.</p>
+        </div>
+        <div class="card feature">
+          <div class="k">Classes</div>
+          <h3>Pick your tank</h3>
+          <p>From the quick Scout to the charging Railgun, every class fires its own shells and plays its own way.</p>
+        </div>
+        <div class="card feature">
+          <div class="k">Bosses</div>
+          <h3>Six commanders</h3>
+          <p>Each boss has its own special moves and an enraged second phase at half health.</p>
+        </div>
+      </div>
+
+      <div class="home-grid">
+        <div class="card">
+          <h2 class="section-title">Latest transmission</h2>
+          <div id="home-news"><p>Loading&hellip;</p></div>
+        </div>
+        <div class="card">
+          <h2 class="section-title">Top commanders</h2>
+          <div id="home-lb"><p>Loading&hellip;</p></div>
+        </div>
+      </div>
     </section>
 
-    <footer>A <a href="/">Project Anchorage</a> game &middot; Website owned by <strong>Jocke</strong> (SaltyMiku) &middot; &copy; <span id="year">2026</span></footer>
+    <!-- ================= NEWS ================= -->
+    <section class="panel narrow" id="panel-news" data-tab="news" hidden>
+      <div class="page-head">
+        <h2><span class="grad">News</span></h2>
+        <p>The latest transmissions from the front.</p>
+      </div>
+      <ul class="news" id="news-list"></ul>
+      <div class="news-footer"><a class="link-more" href="#patch-notes">All patch notes &rarr;</a></div>
+    </section>
+
+    <!-- ================= CLASSES ================= -->
+    <section class="panel" id="panel-classes" data-tab="classes" hidden>
+      <div class="page-head">
+        <h2><span class="grad">Classes &amp; enemies</span></h2>
+        <p>Know your tank. Know what's coming for it.</p>
+      </div>
+
+      <div class="block">
+        <h3 class="section-title">Tank classes</h3>
+        <div class="grid" id="class-grid"></div>
+      </div>
+
+      <div class="block">
+        <h3 class="section-title">Bosses</h3>
+        <div class="grid" id="boss-grid"></div>
+      </div>
+
+      <div class="block">
+        <h3 class="section-title">Survival</h3>
+        <div class="grid" id="survival-grid"></div>
+      </div>
+    </section>
+
+    <!-- ================= MEDIA ================= -->
+    <section class="panel" id="panel-media" data-tab="media" hidden>
+      <div class="page-head">
+        <h2><span class="grad">Media</span></h2>
+        <p>Footage recovered from the field.</p>
+      </div>
+      <div class="block" id="trailer-block"></div>
+      <div class="block">
+        <h3 class="section-title">Screenshots</h3>
+        <div id="shots"></div>
+      </div>
+    </section>
+
+    <!-- ================= LEADERBOARDS ================= -->
+    <section class="panel narrow" id="panel-leaderboards" data-tab="leaderboards" hidden>
+      <div class="page-head">
+        <h2><span class="grad">Leaderboards</span></h2>
+        <p>The commanders who held out longest. Synced from Steam.</p>
+      </div>
+      <div class="lb-tabs" role="tablist" id="lb-tabs"></div>
+      <div id="lb-body"></div>
+    </section>
+
+    <!-- ================= PATCH NOTES ================= -->
+    <section class="panel narrow" id="panel-patch-notes" data-tab="patch-notes" hidden>
+      <div class="page-head">
+        <h2><span class="grad">Patch notes</span></h2>
+        <p>Every update, in full.</p>
+      </div>
+      <ul class="archive-index" id="archive-index"></ul>
+      <ul class="news" id="archive-list"></ul>
+    </section>
+
+    <footer>
+      <a href="https://x.com/SaltyMikuu" target="_blank" rel="noopener">X / Twitter @SaltyMikuu</a><br>
+      A <a href="/">Project Anchorage</a> game &middot; Website owned by <strong>Jocke</strong> (SaltyMiku) &middot; &copy; <span id="year">2026</span>
+    </footer>
   </main>
+
+  <div class="lightbox" id="lightbox" hidden><img alt=""></div>
 
   <div class="horizon" aria-hidden="true">
     <svg viewBox="0 0 1440 150" preserveAspectRatio="none">
@@ -330,79 +656,285 @@
   </div>
 
   <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
-    /* ---------- News from news.md ----------
-       Format the game uses:
-         ## Title | YYYY-MM-DD
-         One-line summary
-         ### Section
-         - bullet with **bold**
-       Each "## " heading starts a new post. Newest post is shown opened. */
-    (function () {
-      const section = document.querySelector(".news-section");
-      const list = section && section.querySelector(".news");
-      if (!list || !window.fetch) return;
+  /* =====================================================================
+     SETTINGS: edit these to update the hub. Everything else is automatic.
+     ===================================================================== */
+  const CONFIG = {
+    // Steam store page. Set public: true once the store page is live
+    // to turn the "Coming to Steam" label into a working Wishlist button.
+    steam: { appId: 3612360, public: false },
 
-      const MONTHS = ["January","February","March","April","May","June","July",
-                      "August","September","October","November","December"];
-      const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-      const inline = s => esc(s)
-        .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
-        .replace(/(^|[^*])\*([^*]+?)\*/g, "$1<em>$2</em>")
-        .replace(/`([^`]+?)`/g, "<code>$1</code>")
-        .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+|\/[^)\s]*)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
-      const prettyDate = iso => {
-        const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
-        return m ? (+m[3]) + " " + MONTHS[+m[2] - 1] + " " + m[1] : iso;
-      };
+    // YouTube trailer: put just the video id here, e.g. "dQw4w9WgXcQ".
+    // Leave empty ("") to hide the trailer.
+    trailerYouTubeId: "",
 
-      function parse(md) {
-        const posts = [];
-        let post = null, inList = false;
-        for (const raw of md.replace(/\r\n?/g, "\n").split("\n")) {
-          const line = raw.trim();
-          if (line.startsWith("## ")) {
-            const parts = line.slice(3).split("|");
-            post = { title: parts[0].trim(), date: (parts[1] || "").trim(), summary: "", body: "" };
-            posts.push(post); inList = false;
-            continue;
-          }
-          if (!post) continue;
-          if (line.startsWith("- ") || line.startsWith("* ")) {
-            if (!inList) { post.body += "<ul>"; inList = true; }
-            post.body += "<li>" + inline(line.slice(2)) + "</li>";
-            continue;
-          }
-          if (inList) { post.body += "</ul>"; inList = false; }
-          if (!line) continue;
-          if (line.startsWith("### ")) post.body += "<h4>" + inline(line.slice(4)) + "</h4>";
-          else if (!post.summary && !post.body) post.summary = inline(line);
-          else post.body += "<p>" + inline(line) + "</p>";
-        }
-        if (inList && post) post.body += "</ul>";
-        return posts;
+    // Screenshots: put the image files in the redsky/media/ folder
+    // and list them here, e.g. "media/survival-boss.jpg".
+    screenshots: [
+      // "media/screenshot-1.jpg",
+    ],
+
+    // Tank classes shown on the Classes tab.
+    classes: [
+      { name: "Scout", role: "Fast attack",
+        text: "The fastest tank on the field, and the quickest to fire. Gets in, hits hard, gets out." },
+      { name: "Repair", role: "Support",
+        text: "Keeps the squad rolling: heals allies around it with a repair aura." },
+      { name: "Railgun", role: "Heavy hitter", unlock: "Unlocks at survival wave 20",
+        text: "Hold fire to charge a piercing rail shot, up to 200 damage at full charge." },
+      { name: "Supplies collector", role: "Logistics",
+        text: "An armored truck that rams wrecks and crates and hauls them back to base for scrap." },
+    ],
+
+    // Bosses shown on the Classes tab.
+    bosses: [
+      { name: "Warlord",    moves: ["Spread shot", "Calls in escorts"] },
+      { name: "Juggernaut", moves: ["Charges down a lane", "Shockwave slam"] },
+      { name: "Phantom",    moves: ["Dodges your shots", "Lays mines", "Vanishes in smoke"] },
+      { name: "Deadeye",    moves: ["Lock-on shot: get behind cover"] },
+      { name: "Bombardier", moves: ["Carpet barrages", "Closing rings of shells"] },
+      { name: "Overcharge", moves: ["A rail shot that pierces walls"] },
+    ],
+
+    // Survival features shown on the Classes tab.
+    survival: [
+      { name: "Boss waves", text: "Every 5th wave a boss rolls out, with an enraged phase 2 at half health and a stat card reward." },
+      { name: "Supply & air drops", text: "Start each run with a free card, and race to crates dropped by plane every few waves." },
+      { name: "Turrets & gates", text: "Build turrets on empty bases and buy outer gates to hold the enemy back." },
+    ],
+  };
+  /* ===================================================================== */
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  const MONTHS = ["January","February","March","April","May","June","July",
+                  "August","September","October","November","December"];
+  const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const inline = s => esc(s)
+    .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+    .replace(/(^|[^*])\*([^*]+?)\*/g, "$1<em>$2</em>")
+    .replace(/`([^`]+?)`/g, "<code>$1</code>")
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+|\/[^)\s]*)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+  const prettyDate = iso => {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+    return m ? (+m[3]) + " " + MONTHS[+m[2] - 1] + " " + m[1] : iso;
+  };
+
+  /* ---------- Tabs (Home / News / ...) ---------- */
+  const TABS = ["home", "news", "classes", "media", "leaderboards", "patch-notes"];
+  function showTab() {
+    let id = location.hash.slice(1);
+    let anchor = null;
+    if (id.startsWith("post-")) { anchor = id; id = "patch-notes"; }
+    if (!TABS.includes(id)) id = "home";
+    document.querySelectorAll(".panel").forEach(p => { p.hidden = p.dataset.tab !== id; });
+    document.querySelectorAll(".tabs a").forEach(a => {
+      if (a.getAttribute("href") === "#" + id) {
+        a.setAttribute("aria-current", "page");
+        a.scrollIntoView({ block: "nearest", inline: "nearest" });
       }
+      else a.removeAttribute("aria-current");
+    });
+    const target = anchor && document.getElementById(anchor);
+    if (target) { target.querySelector("details")?.setAttribute("open", ""); target.scrollIntoView(); }
+    else window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", showTab);
+  showTab();
 
-      fetch("/redsky/news.md", { cache: "no-cache" })
-        .then(r => r.ok ? r.text() : Promise.reject(r.status))
-        .then(md => {
-          const posts = parse(md).sort((a, b) => b.date.localeCompare(a.date));
-          if (!posts.length) return;
-          posts.forEach((p, i) => {
-            const li = document.createElement("li");
-            li.className = "news-item";
-            li.innerHTML =
-              (p.date ? '<time datetime="' + esc(p.date) + '">' + prettyDate(p.date) + "</time>" : "") +
-              "<h3>" + inline(p.title) + "</h3>" +
-              (p.summary ? "<p>" + p.summary + "</p>" : "") +
-              (p.body ? "<details" + (i === 0 ? " open" : "") + '><summary><span class="more">Read the full update</span><span class="less">Show less</span></summary>' +
-                        p.body + "</details>" : "");
-            list.appendChild(li);
-          });
-          section.hidden = false;
-        })
-        .catch(() => { /* no news file: the section just stays hidden */ });
-    })();
+  /* ---------- Steam button ---------- */
+  (function () {
+    const steamIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.7 0 .5 4.9 0 11l6.4 2.7a3.4 3.4 0 0 1 2.2-.6l2.9-4.2v-.1a4.5 4.5 0 1 1 4.5 4.5h-.1l-4.1 2.9v.2a3.4 3.4 0 0 1-6.7.7L.4 15.3A12 12 0 1 0 12 0Zm-4.5 18.2-1.5-.6a2.6 2.6 0 0 0 4.7-.2 2.6 2.6 0 0 0-1.4-3.3 2.6 2.6 0 0 0-1.9 0l1.5.6a1.9 1.9 0 0 1-1.4 3.5Zm11.1-9.3a3 3 0 1 0-3 3 3 3 0 0 0 3-3Zm-5.3 0a2.3 2.3 0 1 1 2.3 2.3 2.3 2.3 0 0 1-2.3-2.3Z"/></svg>';
+    const el = document.getElementById("steam-button");
+    if (CONFIG.steam.public) {
+      el.outerHTML = '<a class="btn primary" href="https://store.steampowered.com/app/' + CONFIG.steam.appId +
+        '/" target="_blank" rel="noopener">' + steamIcon + 'Wishlist on Steam</a>';
+    } else {
+      el.outerHTML = '<span class="btn primary disabled">' + steamIcon +
+        '<span>Steam <span class="sub">&middot; coming soon</span></span></span>';
+    }
+  })();
+
+  /* ---------- Classes, bosses, survival ---------- */
+  (function () {
+    document.getElementById("class-grid").innerHTML = CONFIG.classes.map(c =>
+      '<div class="unit"><div class="role">' + esc(c.role || "") + "</div><h3>" + esc(c.name) + "</h3><p>" + esc(c.text) + "</p>" +
+      (c.unlock ? '<span class="unlock">' + esc(c.unlock) + "</span>" : "") + "</div>").join("");
+    document.getElementById("boss-grid").innerHTML = CONFIG.bosses.map(b =>
+      '<div class="unit"><div class="role">Boss</div><h3>' + esc(b.name) + "</h3><ul>" +
+      b.moves.map(m => "<li>" + esc(m) + "</li>").join("") + "</ul></div>").join("");
+    document.getElementById("survival-grid").innerHTML = CONFIG.survival.map(f =>
+      '<div class="unit"><div class="role">Mode</div><h3>' + esc(f.name) + "</h3><p>" + esc(f.text) + "</p></div>").join("");
+  })();
+
+  /* ---------- Media ---------- */
+  (function () {
+    const tb = document.getElementById("trailer-block");
+    if (CONFIG.trailerYouTubeId) {
+      tb.innerHTML = '<h3 class="section-title">Trailer</h3><div class="trailer"><iframe src="https://www.youtube-nocookie.com/embed/' +
+        encodeURIComponent(CONFIG.trailerYouTubeId) + '" title="Red Sky trailer" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>';
+    } else tb.remove();
+
+    const shots = document.getElementById("shots");
+    if (!CONFIG.screenshots.length) {
+      shots.innerHTML = '<div class="placeholder"><b>Transmission pending</b>Screenshots will appear here soon.</div>';
+      return;
+    }
+    shots.className = "shots";
+    shots.innerHTML = CONFIG.screenshots.map((src, i) =>
+      '<button class="shot" data-src="' + esc(src) + '"><img src="' + esc(src) + '" alt="Red Sky screenshot ' + (i + 1) + '" loading="lazy"></button>').join("");
+    const lb = document.getElementById("lightbox");
+    shots.addEventListener("click", e => {
+      const b = e.target.closest(".shot"); if (!b) return;
+      lb.querySelector("img").src = b.dataset.src; lb.hidden = false;
+    });
+    lb.addEventListener("click", () => { lb.hidden = true; });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") lb.hidden = true; });
+  })();
+
+  /* ---------- News from news.md (same file the game reads) ----------
+     Format:
+       ## Title | YYYY-MM-DD
+       One-line summary
+       ### Section
+       - bullet with **bold**
+         - indented sub-bullet                                   */
+  function parseNews(md) {
+    const posts = [];
+    let post = null, depth = 0;
+    const closeList = () => { while (depth > 0) { post.body += "</li></ul>"; depth--; } };
+    for (const raw of md.replace(/\r\n?/g, "\n").split("\n")) {
+      const line = raw.trim();
+      if (line.startsWith("## ")) {
+        if (post) closeList();
+        const parts = line.slice(3).split("|");
+        post = { title: parts[0].trim(), date: (parts[1] || "").trim(), summary: "", body: "" };
+        posts.push(post);
+        continue;
+      }
+      if (!post) continue;
+      if (/^[-*] /.test(line)) {
+        const indent = raw.match(/^\s*/)[0].replace(/\t/g, "  ").length;
+        const level = indent >= 2 ? 2 : 1;
+        const t = inline(line.slice(2));
+        if (depth === 0 || level > depth) { post.body += "<ul><li>" + t; depth = Math.min(depth + 1, 2); }
+        else if (level === depth) post.body += "</li><li>" + t;
+        else { post.body += "</li></ul></li><li>" + t; depth = level; }
+        continue;
+      }
+      closeList();
+      if (!line) continue;
+      if (line.startsWith("### ")) post.body += "<h4>" + inline(line.slice(4)) + "</h4>";
+      else if (!post.summary && !post.body) post.summary = inline(line);
+      else post.body += "<p>" + inline(line) + "</p>";
+    }
+    if (post) closeList();
+    return posts.sort((a, b) => b.date.localeCompare(a.date));
+  }
+  const slug = p => "post-" + (p.date || "x") + "-" + p.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+  function newsItem(p, open, withId) {
+    return '<li class="news-item"' + (withId ? ' id="' + slug(p) + '"' : "") + ">" +
+      (p.date ? '<time datetime="' + esc(p.date) + '">' + prettyDate(p.date) + "</time>" : "") +
+      "<h3>" + inline(p.title) + "</h3>" +
+      (p.summary ? "<p>" + p.summary + "</p>" : "") +
+      (p.body ? "<details" + (open ? " open" : "") + '><summary><span class="more">Read the full update</span><span class="less">Show less</span></summary>' +
+                p.body + "</details>" : "") + "</li>";
+  }
+
+  fetch("news.md", { cache: "no-cache" })
+    .then(r => r.ok ? r.text() : Promise.reject(r.status))
+    .then(md => {
+      const posts = parseNews(md);
+      if (!posts.length) throw 0;
+      // Home: latest post teaser
+      const p = posts[0];
+      document.getElementById("home-news").innerHTML =
+        '<time datetime="' + esc(p.date) + '">' + prettyDate(p.date) + "</time><h3>" + inline(p.title) + "</h3>" +
+        (p.summary ? "<p>" + p.summary + "</p>" : "") +
+        '<a class="link-more" href="#' + slug(p) + '">Read the full update &rarr;</a>';
+      // News: latest 3, newest open
+      document.getElementById("news-list").innerHTML = posts.slice(0, 3).map((p, i) => newsItem(p, i === 0, false)).join("");
+      // Patch notes: index + every post
+      document.getElementById("archive-index").innerHTML = posts.map(p =>
+        '<li><time datetime="' + esc(p.date) + '">' + prettyDate(p.date) + '</time><a href="#' + slug(p) + '">' + inline(p.title) + "</a></li>").join("");
+      document.getElementById("archive-list").innerHTML = posts.map((p, i) => newsItem(p, i === 0, true)).join("");
+      if (location.hash.startsWith("#post-")) showTab();
+    })
+    .catch(() => {
+      const msg = '<p>No transmissions yet.</p>';
+      document.getElementById("home-news").innerHTML = msg;
+      document.getElementById("news-list").innerHTML = '<li class="placeholder"><b>Radio silence</b>No news yet.</li>';
+      document.getElementById("archive-list").innerHTML = "";
+    });
+
+  /* ---------- Leaderboards from leaderboards.json ----------
+     That file is written every 30 minutes by the GitHub job in
+     .github/workflows/leaderboards.yml, which reads Steam.       */
+  (function () {
+    const FALLBACK_AVATAR = "data:image/svg+xml," + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" fill="#2a1214"/><circle cx="20" cy="20" r="9" fill="none" stroke="#d6332b" stroke-width="2"/><circle cx="20" cy="20" r="2" fill="#ff7a45"/></svg>');
+
+    function fmtScore(score, type) {
+      const n = Number(score);
+      if (/TimeMilliSeconds/i.test(type || "")) {
+        const s = n / 1000, m = Math.floor(s / 60);
+        return m + ":" + (s % 60).toFixed(2).padStart(5, "0");
+      }
+      if (/TimeSeconds/i.test(type || "")) {
+        const m = Math.floor(n / 60);
+        return m + ":" + String(n % 60).padStart(2, "0");
+      }
+      return n.toLocaleString("en-US");
+    }
+    function rows(entries, type, limit) {
+      return entries.slice(0, limit).map(e => {
+        const name = esc(e.name || "Unknown commander");
+        const nameHtml = e.profile ? '<a href="' + esc(e.profile) + '" target="_blank" rel="noopener">' + name + "</a>" : name;
+        return '<li class="' + (e.rank <= 3 ? "r" + e.rank : "") + '"><span class="rank">' + e.rank + "</span>" +
+          '<img class="avatar" src="' + esc(e.avatar || FALLBACK_AVATAR) + '" alt="" loading="lazy" onerror="this.src=\'' + FALLBACK_AVATAR + '\'">' +
+          '<span class="name">' + nameHtml + '</span><span class="score">' + fmtScore(e.score, type) + "</span></li>";
+      }).join("");
+    }
+    function ago(iso) {
+      const mins = Math.round((Date.now() - new Date(iso)) / 60000);
+      if (!isFinite(mins)) return "";
+      if (mins < 1) return "just now";
+      if (mins < 60) return mins + " min ago";
+      const h = Math.round(mins / 60);
+      return h < 48 ? h + " h ago" : Math.round(h / 24) + " days ago";
+    }
+    const syncing = '<div class="placeholder"><b>Syncing with Steam</b>Leaderboards will appear here shortly.</div>';
+
+    fetch("leaderboards.json", { cache: "no-cache" })
+      .then(r => r.ok ? r.json() : Promise.reject(r.status))
+      .then(data => {
+        const boards = (data.boards || []).filter(b => b.entries && b.entries.length);
+        if (!boards.length) throw 0;
+        const tabs = document.getElementById("lb-tabs");
+        const body = document.getElementById("lb-body");
+
+        function show(i) {
+          const b = boards[i];
+          [...tabs.children].forEach((t, j) => t.setAttribute("aria-selected", i === j));
+          body.innerHTML = '<ol class="lb">' + rows(b.entries, b.displaytype, 100) + "</ol>" +
+            '<div class="lb-meta">' + (b.total || b.entries.length) + " commanders ranked &middot; updated " + ago(data.updated) + "</div>";
+        }
+        tabs.innerHTML = boards.map((b, i) => '<button role="tab" data-i="' + i + '">' + esc(b.display || b.name) + "</button>").join("");
+        tabs.addEventListener("click", e => { const t = e.target.closest("button"); if (t) show(+t.dataset.i); });
+        show(0);
+
+        const b = boards[0];
+        document.getElementById("home-lb").innerHTML =
+          '<p style="margin:0 0 12px;font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase">' + esc(b.display || b.name) + "</p>" +
+          '<ol class="lb mini">' + rows(b.entries, b.displaytype, 3) + "</ol>" +
+          '<a class="link-more" href="#leaderboards">Full leaderboards &rarr;</a>';
+      })
+      .catch(() => {
+        document.getElementById("lb-body").innerHTML = syncing;
+        document.getElementById("home-lb").innerHTML = '<p>Leaderboards are syncing with Steam.</p>';
+      });
+  })();
   </script>
 </body>
 </html>
