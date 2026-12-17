@@ -348,7 +348,7 @@
   .archive-index a:hover { color: var(--accent-light); }
 
   /* ---------- Classes ---------- */
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; align-items: start; }
   .unit {
     position: relative;
     padding: 20px;
@@ -373,6 +373,25 @@
   .unit ul { margin-top: 10px; padding-left: 16px; color: var(--description-text-color); font-size: 0.88rem; line-height: 1.6; }
   .unit li::marker { color: var(--accent-color); }
   .block + .block { margin-top: 48px; }
+  .base-note { margin: -4px 0 16px; color: var(--description-text-color); font-size: 0.85rem; }
+
+  .stats { margin-top: 14px; display: grid; gap: 7px; }
+  .stat { display: grid; grid-template-columns: 68px 1fr 66px; align-items: center; gap: 10px; }
+  .stat .lbl { white-space: nowrap; font-family: var(--mono); font-size: 0.64rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--description-text-color); }
+  .stat .bar { height: 6px; border-radius: 3px; background: rgba(255,255,255,0.07); overflow: hidden; }
+  .stat .bar i { display: block; height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--accent-color), var(--accent-light)); }
+  .stat .bar i.range { background: linear-gradient(90deg, var(--accent-color), var(--accent-light) 40%, rgba(255,122,69,0.35) 40%); }
+  .stat .val { font-family: var(--mono); font-size: 0.78rem; color: var(--foreground-color); text-align: right; white-space: nowrap; }
+  .stat.none .val { color: var(--description-text-color); }
+  .unit details { margin-top: 12px; }
+  .unit summary {
+    cursor: pointer; list-style: none;
+    font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--accent-light);
+  }
+  .unit summary::-webkit-details-marker { display: none; }
+  .unit summary::before { content: "+\00a0"; }
+  .unit details[open] summary::before { content: "\2212\00a0"; }
 
   /* ---------- Media ---------- */
   .trailer {
@@ -593,7 +612,13 @@
 
       <div class="block">
         <h3 class="section-title">Tank classes</h3>
+        <p class="base-note" id="base-note"></p>
         <div class="grid" id="class-grid"></div>
+      </div>
+
+      <div class="block">
+        <h3 class="section-title">Other units</h3>
+        <div class="grid" id="unit-grid"></div>
       </div>
 
       <div class="block">
@@ -674,17 +699,43 @@
       // "media/screenshot-1.jpg",
     ],
 
-    // Tank classes shown on the Classes tab.
+    // Tank classes shown on the Classes tab (base stats, before upgrades and cards).
+    // damage/reload can be a number or a range like "25-200". Leave reload empty for no gun.
     classes: [
-      { name: "Scout", role: "Fast attack",
-        text: "The fastest tank on the field, and the quickest to fire. Gets in, hits hard, gets out." },
-      { name: "Repair", role: "Support",
-        text: "Keeps the squad rolling: heals allies around it with a repair aura." },
-      { name: "Railgun", role: "Heavy hitter", unlock: "Unlocks at survival wave 20",
-        text: "Hold fire to charge a piercing rail shot, up to 200 damage at full charge." },
-      { name: "Supplies collector", role: "Logistics",
-        text: "An armored truck that rams wrecks and crates and hauls them back to base for scrap." },
+      { name: "Standard", role: "All-rounder", health: 150, damage: 25, shots: 1, reload: 0.6, speed: 7,
+        text: "Balanced in every way. The tank everyone starts in." },
+      { name: "Heavy", role: "Twin barrels", health: 200, damage: 25, shots: 2, reload: 1.9, speed: 6.65,
+        text: "Fires two shells in a row, 50 damage per trigger pull, and soaks up hits." },
+      { name: "Scout", role: "Fast attack", health: 100, damage: 25, shots: 1, reload: 0.48, speed: 8.75,
+        text: "Fast and fragile. The quickest tank to move and to fire." },
+      { name: "Sniper", role: "Long range", health: 125, damage: 100, shots: 1, reload: 1.8, speed: 7,
+        text: "Hits for 100. Right click to scope ahead." },
+      { name: "Artillery", role: "Indirect fire", health: 125, damage: 75, shots: 1, reload: 1.8, speed: 6.65,
+        text: "Lobs shells over walls with a 2.6 m splash, from 4 to 30 m away." },
+      { name: "Railgun", role: "Charged shot", health: 150, damage: "25-200", shots: 1, reload: "1.5-3", speed: 7,
+        unlock: "Unlocks at survival wave 20",
+        text: "Hold fire to charge a shot that pierces tanks, crates and brick walls.",
+        details: [
+          "Full charge in 3 s (fire rate upgrades shorten it, down to 1.5 s)",
+          "Full charge: 4 x Damage + 100 (200 base, 400 with +50 damage)",
+          "Quick shot: your Damage stat (25 base)",
+          "Reload: 1.5 s after a quick shot, up to 3 s after a full charge",
+          "Range 60 m; armor wear 1 for a quick shot, up to 3 at full charge",
+        ] },
     ],
+
+    // Units you'll meet on the field but can't drive yourself.
+    units: [
+      { name: "Kamikaze", role: "Suicide unit", health: 25, damage: 200, damageLabel: "blast", speed: 9.1,
+        text: "No gun. Rushes in and explodes in a 3.85 m radius, hurting its own side too." },
+      { name: "Repair", role: "Support", health: 100, damage: 25, shots: 1, reload: 0.9, speed: 7,
+        text: "Heals tanks on its side within 8 m by 2 HP per second." },
+      { name: "Supplies collector", role: "Logistics", health: 300, damage: 50, damageLabel: "ram", speed: 5.99,
+        text: "No gun. Rams for 50 damage and hauls wrecks and crates back to base for scrap." },
+    ],
+
+    // Base stats every class is compared against.
+    baseStats: "Player base: 150 health, 25 damage, 0.6 s reload, speed 7. Upgrades, overcharge and class cards stack on top.",
 
     // Bosses shown on the Classes tab.
     bosses: [
@@ -695,6 +746,13 @@
       { name: "Bombardier", moves: ["Carpet barrages", "Closing rings of shells"] },
       { name: "Overcharge", moves: ["A rail shot that pierces walls"] },
     ],
+
+    // Leaderboard names and order. Steam sends its internal names (left);
+    // the page shows the label on the right, in this order. Unknown boards go last.
+    leaderboards: {
+      survival_normal: "Survival · Normal",
+      survival_hard: "Survival · Hard",
+    },
 
     // Survival features shown on the Classes tab.
     survival: [
@@ -757,9 +815,43 @@
 
   /* ---------- Classes, bosses, survival ---------- */
   (function () {
-    document.getElementById("class-grid").innerHTML = CONFIG.classes.map(c =>
-      '<div class="unit"><div class="role">' + esc(c.role || "") + "</div><h3>" + esc(c.name) + "</h3><p>" + esc(c.text) + "</p>" +
-      (c.unlock ? '<span class="unlock">' + esc(c.unlock) + "</span>" : "") + "</div>").join("");
+    // Stat bars: compared against the best value across all classes and units.
+    const all = CONFIG.classes.concat(CONFIG.units || []);
+    const nums = v => String(v ?? "").split("-").map(Number).filter(n => !isNaN(n) && n > 0);
+    const hi = v => Math.max(0, ...nums(v));
+    const lo = v => Math.min(...nums(v));
+    const perTrigger = u => hi(u.damage) * (u.shots || 1);
+    const fireRate = u => u.reload ? (u.shots || 1) / lo(u.reload) : 0;
+    const MAX = {
+      health: Math.max(...all.map(u => hi(u.health))),
+      damage: Math.max(...all.map(perTrigger)),
+      rate:   Math.max(...all.map(fireRate)),
+      speed:  Math.max(...all.map(u => hi(u.speed))),
+    };
+    const fmt = v => String(v).replace("-", "\u2013");
+    function stat(label, value, max, shown, isRange) {
+      const pct = max ? Math.max(4, Math.round(value / max * 100)) : 0;
+      return '<div class="stat' + (value ? "" : " none") + '"><span class="lbl">' + label + '</span>' +
+        '<span class="bar">' + (value ? '<i class="' + (isRange ? "range" : "") + '" style="width:' + pct + '%"></i>' : "") + '</span>' +
+        '<span class="val">' + shown + "</span></div>";
+    }
+    function card(u) {
+      const dmgShown = u.damageLabel ? u.damage + " " + u.damageLabel
+                     : (u.shots > 1 ? (u.shots + "\u00d7" + u.damage) : fmt(u.damage));
+      const relShown = u.reload ? fmt(u.reload) + " s" : "no gun";
+      return '<div class="unit"><div class="role">' + esc(u.role || "") + "</div><h3>" + esc(u.name) + "</h3><p>" + esc(u.text) + "</p>" +
+        '<div class="stats">' +
+          stat("Health", hi(u.health), MAX.health, u.health) +
+          stat("Damage", perTrigger(u), MAX.damage, dmgShown, String(u.damage).includes("-")) +
+          stat("Fire rate", fireRate(u), MAX.rate, relShown, String(u.reload).includes("-")) +
+          stat("Speed", hi(u.speed), MAX.speed, u.speed) +
+        "</div>" +
+        (u.details ? "<details><summary>Details</summary><ul>" + u.details.map(d => "<li>" + esc(d) + "</li>").join("") + "</ul></details>" : "") +
+        (u.unlock ? '<span class="unlock">' + esc(u.unlock) + "</span>" : "") + "</div>";
+    }
+    document.getElementById("base-note").textContent = CONFIG.baseStats || "";
+    document.getElementById("class-grid").innerHTML = CONFIG.classes.map(card).join("");
+    document.getElementById("unit-grid").innerHTML = (CONFIG.units || []).map(card).join("");
     document.getElementById("boss-grid").innerHTML = CONFIG.bosses.map(b =>
       '<div class="unit"><div class="role">Boss</div><h3>' + esc(b.name) + "</h3><ul>" +
       b.moves.map(m => "<li>" + esc(m) + "</li>").join("") + "</ul></div>").join("");
@@ -909,7 +1001,15 @@
     fetch("leaderboards.json", { cache: "no-cache" })
       .then(r => r.ok ? r.json() : Promise.reject(r.status))
       .then(data => {
-        const boards = (data.boards || []).filter(b => b.entries && b.entries.length);
+        const names = CONFIG.leaderboards || {};
+        const order = Object.keys(names);
+        const boards = (data.boards || [])
+          .filter(b => b.entries && b.entries.length)
+          .map(b => Object.assign({}, b, {
+            display: names[b.name] || (b.display && b.display !== b.name ? b.display :
+              b.name.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase()))
+          }))
+          .sort((a, b) => (order.indexOf(a.name) + 1 || 999) - (order.indexOf(b.name) + 1 || 999));
         if (!boards.length) throw 0;
         const tabs = document.getElementById("lb-tabs");
         const body = document.getElementById("lb-body");
