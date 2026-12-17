@@ -713,7 +713,6 @@
       { name: "Artillery", role: "Indirect fire", health: 125, damage: 75, shots: 1, reload: 1.8, speed: 6.65,
         text: "Lobs shells over walls with a 2.6 m splash, from 4 to 30 m away." },
       { name: "Railgun", role: "Charged shot", health: 150, damage: "25-200", shots: 1, reload: "1.5-3", speed: 7,
-        unlock: "Unlocks at survival wave 20",
         text: "Hold fire to charge a shot that pierces tanks, crates and brick walls.",
         details: [
           "Full charge in 3 s (fire rate upgrades shorten it, down to 1.5 s)",
@@ -739,12 +738,12 @@
 
     // Bosses shown on the Classes tab.
     bosses: [
-      { name: "Warlord",    moves: ["Spread shot", "Calls in escorts"] },
-      { name: "Juggernaut", moves: ["Charges down a lane", "Shockwave slam"] },
-      { name: "Phantom",    moves: ["Dodges your shots", "Lays mines", "Vanishes in smoke"] },
-      { name: "Deadeye",    moves: ["Lock-on shot: get behind cover"] },
-      { name: "Bombardier", moves: ["Carpet barrages", "Closing rings of shells"] },
-      { name: "Overcharge", moves: ["A rail shot that pierces walls"] },
+      { name: "Warlord",    moves: ["Standard Class ", "Spread shot", "Calls in escorts"] },
+      { name: "Juggernaut", moves: ["Heavy Class", "Charges down a lane", "Shockwave slam"] },
+      { name: "Phantom",    moves: ["Scout Class", "Dodges your shots", "Lays mines", "Vanishes in smoke"] },
+      { name: "Deadeye",    moves: ["Sniper Class", "Lock-on shot: get behind cover"] },
+      { name: "Bombardier", moves: ["Artillery Class", "Carpet barrages", "Closing rings of shells"] },
+      { name: "Overcharge", moves: ["Railgun Class", "A rail shot that pierces walls"] },
     ],
 
     // Leaderboard names and order. Steam sends its internal names (left);
