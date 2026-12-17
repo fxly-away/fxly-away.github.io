@@ -1,0 +1,74 @@
+{
+  "updated": "2026-12-17T09:59:00.662Z",
+  "appid": 3612360,
+  "boards": [
+    {
+      "id": 21981473,
+      "name": "survival_hard",
+      "display": "survival_hard",
+      "sort": "Descending",
+      "displaytype": "Numeric",
+      "total": 3,
+      "entries": [
+        {
+          "rank": 1,
+          "steamid": "76561199143286508",
+          "score": 5,
+          "name": "Pepsi🔴🔵",
+          "avatar": "https://avatars.steamstatic.com/d60a4ea84eaf54426895be938a6512e182b3f515_medium.jpg",
+          "profile": "https://steamcommunity.com/id/jockefromthehell/"
+        },
+        {
+          "rank": 2,
+          "steamid": "76561198375215128",
+          "score": 4,
+          "name": "Shai",
+          "avatar": "https://avatars.steamstatic.com/971359ee013af269a8db52e04015b0d76953b87e_medium.jpg",
+          "profile": "https://steamcommunity.com/id/Shxii/"
+        },
+        {
+          "rank": 3,
+          "steamid": "76561198116216033",
+          "score": 3,
+          "name": "ash",
+          "avatar": "https://avatars.steamstatic.com/5e81636a66e0a4fad393de0aca436d7a75bf8ee7_medium.jpg",
+          "profile": "https://steamcommunity.com/id/ashashyashley/"
+        }
+      ]
+    },
+    {
+      "id": 21981471,
+      "name": "survival_normal",
+      "display": "survival_normal",
+      "sort": "Descending",
+      "displaytype": "Numeric",
+      "total": 3,
+      "entries": [
+        {
+          "rank": 1,
+          "steamid": "76561198116216033",
+          "score": 18,
+          "name": "ash",
+          "avatar": "https://avatars.steamstatic.com/5e81636a66e0a4fad393de0aca436d7a75bf8ee7_medium.jpg",
+          "profile": "https://steamcommunity.com/id/ashashyashley/"
+        },
+        {
+          "rank": 2,
+          "steamid": "76561198375215128",
+          "score": 8,
+          "name": "Shai",
+          "avatar": "https://avatars.steamstatic.com/971359ee013af269a8db52e04015b0d76953b87e_medium.jpg",
+          "profile": "https://steamcommunity.com/id/Shxii/"
+        },
+        {
+          "rank": 3,
+          "steamid": "76561199143286508",
+          "score": 5,
+          "name": "Pepsi🔴🔵",
+          "avatar": "https://avatars.steamstatic.com/d60a4ea84eaf54426895be938a6512e182b3f515_medium.jpg",
+          "profile": "https://steamcommunity.com/id/jockefromthehell/"
+        }
+      ]
+    }
+  ]
+}
