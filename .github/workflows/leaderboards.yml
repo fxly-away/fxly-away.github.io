@@ -1,0 +1,54 @@
+name: Update leaderboards
+
+# Pulls Red Sky's Steam leaderboards into redsky/leaderboards.json every 30 minutes.
+# Needs the repo secret STEAM_PUBLISHER_KEY (a Steamworks publisher Web API key).
+# You can also run it by hand: Actions tab > Update leaderboards > Run workflow.
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write   # commit the updated leaderboards.json
+  pages: write      # ask GitHub Pages to republish the site
+
+concurrency:
+  group: leaderboards
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Fetch leaderboards from Steam
+        run: node scripts/fetch-leaderboards.mjs
+        env:
+          STEAM_PUBLISHER_KEY: ${{ secrets.STEAM_PUBLISHER_KEY }}
+
+      - name: Commit if changed
+        id: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add redsky/leaderboards.json
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "Update leaderboards"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      # Pushes made by this job don't always trigger a Pages rebuild on their own.
+      - name: Republish site
+        if: steps.commit.outputs.changed == 'true'
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Pages build request failed; it will go out with the next push."
+        env:
+          GH_TOKEN: ${{ github.token }}
