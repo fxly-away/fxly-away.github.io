@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T05:44:25.520Z",
+  "updated": "2026-12-19T22:45:43.111Z",
   "appid": 3612360,
   "boards": [
     {
@@ -69,6 +69,24 @@
           "profile": "https://steamcommunity.com/id/jockefromthehell/"
         }
       ]
+    },
+    {
+      "id": 22052518,
+      "name": "survival_online_normal",
+      "display": "survival_online_normal",
+      "sort": "Descending",
+      "displaytype": "Numeric",
+      "total": 0,
+      "entries": []
+    },
+    {
+      "id": 22052520,
+      "name": "survival_online_hard",
+      "display": "survival_online_hard",
+      "sort": "Descending",
+      "displaytype": "Numeric",
+      "total": 0,
+      "entries": []
     }
   ]
 }
