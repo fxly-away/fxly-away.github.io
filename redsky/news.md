@@ -1,3 +1,48 @@
+## Online co-op, a new survival map and base upgrades | 2026-12-20
+Survival is now playable with a friend, on the same screen or online through Steam. The survival map got a full makeover, and your base can grow with HQ upgrades, an airport and an elite ally.
+
+### Co-op Survival
+- **Local co-op:** two players on one screen, keyboard & mouse plus a controller, or two controllers
+- **Online co-op over Steam:** host a lobby, invite a friend (or let them use "Join game" on your Steam profile), pick the difficulty and ready up
+- Shared scrap and spare tanks, while each player has their **own class, class upgrades and armor**
+- The camera follows you both and **splits the screen** smoothly when you drift far apart (local)
+- Out of spare tanks? You **spectate** your partner until someone buys an Extra life in the shop
+- Online, the shop and stat cards don't pause the game: you're **protected while you shop**, and your partner sees a small "Shopping" or "Paused" tag over your tank
+- Class upgrades pause for both players, and each picks their own at the same time
+- Co-op runs have their own saves: **Continue** a saved online run from the lobby
+- A **separate Online co-op leaderboard**, showing who you played with
+- A ping and connection readout under the radar while playing online
+
+### New menus
+- The main menu is split into **Singleplayer**, **Multiplayer** and **Extras** pages
+- Multiplayer has mode cards for Online and Local: **Co-op Survival** now, with Co-op Campaign and the Versus modes (Base Battles, Team Deathmatch, Campaign Showdown) coming later
+- The Online button checks your Steam connection first
+
+### Survival map
+- **Your base** is now a walled compound: gates on every road, gatehouses with slots for outer gates, a workshop, an airfield, a radar post and a motor pool
+- **The west enemy side** became two walled outposts with their own gates and turrets
+- Enemy bases feel more alive: cranes, trucks, containers, banners, steam vents and warning beacons that spin when a tank rolls out
+- The outskirts got **forests**, plus a war memorial, a radar station ruin, an abandoned convoy and the ruins of an old outpost
+- Bigger decals now cover their real size, and supply drops no longer land inside your base
+
+### Base upgrades
+- **HQ tier 2:** a garage for your allies, Titan armor in the shop, and higher upgrade caps
+- **Airport:** carry planes fly out to badly hurt allies, pick them up and bring them back for repairs
+- **Elite ally:** a stronger ally of the class you choose
+- **Field shop:** shop any time you're at your HQ
+- **Turret tier** and **Gate armor** upgrades for all your defenses
+- Enemies upgrade their own gates as the waves go on
+
+### Steam and Discord
+- Discord and Steam show the mode you're in, like *Online Co-op Survival: Wave 8*, and group you with your partner
+
+### Fixes
+- Carry planes take off, fly and land much faster, and come for allies a bit earlier
+- The shop window no longer shifts when you hover over items
+- Allies on Defend now keep shooting at enemies
+- The Sniper's laser draws correctly
+- Lots of smaller fixes
+
 ## Controller support, boss moves and air drops | 2026-12-15
 Bosses fight back with special moves, survival gets air drops, turret bases and outer gates, and you can now play with a controller.
 
