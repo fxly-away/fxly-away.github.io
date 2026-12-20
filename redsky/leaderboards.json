@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20T01:39:56.486Z",
+  "updated": "2026-12-20T14:02:56.766Z",
   "appid": 3612360,
   "boards": [
     {
@@ -76,8 +76,17 @@
       "display": "survival_online_normal",
       "sort": "Descending",
       "displaytype": "Numeric",
-      "total": 0,
-      "entries": []
+      "total": 1,
+      "entries": [
+        {
+          "rank": 1,
+          "steamid": "76561198128153858",
+          "score": 13,
+          "name": "Leg Rick",
+          "avatar": "https://avatars.steamstatic.com/0eb2c00a5c59ff7d535b4651728f5449907e5953_medium.jpg",
+          "profile": "https://steamcommunity.com/id/aaaaaxddda/"
+        }
+      ]
     },
     {
       "id": 22052520,
