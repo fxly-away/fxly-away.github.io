@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19T22:45:43.111Z",
+  "updated": "2026-12-20T01:39:56.486Z",
   "appid": 3612360,
   "boards": [
     {
@@ -85,8 +85,25 @@
       "display": "survival_online_hard",
       "sort": "Descending",
       "displaytype": "Numeric",
-      "total": 0,
-      "entries": []
+      "total": 2,
+      "entries": [
+        {
+          "rank": 1,
+          "steamid": "76561199143286508",
+          "score": 3,
+          "name": "Pepsi🔴🔵",
+          "avatar": "https://avatars.steamstatic.com/d60a4ea84eaf54426895be938a6512e182b3f515_medium.jpg",
+          "profile": "https://steamcommunity.com/id/jockefromthehell/"
+        },
+        {
+          "rank": 2,
+          "steamid": "76561198375215128",
+          "score": 3,
+          "name": "Shai",
+          "avatar": "https://avatars.steamstatic.com/971359ee013af269a8db52e04015b0d76953b87e_medium.jpg",
+          "profile": "https://steamcommunity.com/id/Shxii/"
+        }
+      ]
     }
   ]
 }
