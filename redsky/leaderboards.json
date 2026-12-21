@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20T14:02:56.766Z",
+  "updated": "2026-12-21T01:27:39.217Z",
   "appid": 3612360,
   "boards": [
     {
@@ -76,7 +76,7 @@
       "display": "survival_online_normal",
       "sort": "Descending",
       "displaytype": "Numeric",
-      "total": 1,
+      "total": 3,
       "entries": [
         {
           "rank": 1,
@@ -85,6 +85,22 @@
           "name": "Leg Rick",
           "avatar": "https://avatars.steamstatic.com/0eb2c00a5c59ff7d535b4651728f5449907e5953_medium.jpg",
           "profile": "https://steamcommunity.com/id/aaaaaxddda/"
+        },
+        {
+          "rank": 2,
+          "steamid": "76561199143286508",
+          "score": 5,
+          "name": "Pepsi🔴🔵",
+          "avatar": "https://avatars.steamstatic.com/d60a4ea84eaf54426895be938a6512e182b3f515_medium.jpg",
+          "profile": "https://steamcommunity.com/id/jockefromthehell/"
+        },
+        {
+          "rank": 3,
+          "steamid": "76561198116216033",
+          "score": 5,
+          "name": "ash",
+          "avatar": "https://avatars.steamstatic.com/59a2aee5094b06bf032bc1d753890ed17ad202f7_medium.jpg",
+          "profile": "https://steamcommunity.com/id/ashashyashley/"
         }
       ]
     },
