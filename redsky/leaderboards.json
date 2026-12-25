@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T01:08:47.087Z",
+  "updated": "2026-12-25T01:03:25.262Z",
   "appid": 3612360,
   "boards": [
     {
@@ -76,7 +76,7 @@
       "display": "survival_online_normal",
       "sort": "Descending",
       "displaytype": "Numeric",
-      "total": 3,
+      "total": 4,
       "entries": [
         {
           "rank": 1,
@@ -101,6 +101,14 @@
           "name": "ash",
           "avatar": "https://avatars.steamstatic.com/59a2aee5094b06bf032bc1d753890ed17ad202f7_medium.jpg",
           "profile": "https://steamcommunity.com/id/ashashyashley/"
+        },
+        {
+          "rank": 4,
+          "steamid": "76561198964739572",
+          "score": 4,
+          "name": "ying",
+          "avatar": "https://avatars.steamstatic.com/a288b385c545d3367a4a1a93109d9bc3fdba03a0_medium.jpg",
+          "profile": "https://steamcommunity.com/profiles/76561198964739572/"
         }
       ]
     },
