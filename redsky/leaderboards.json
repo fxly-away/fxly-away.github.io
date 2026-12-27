@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T01:03:25.262Z",
+  "updated": "2026-12-27T16:27:45.999Z",
   "appid": 3612360,
   "boards": [
     {
@@ -8,10 +8,18 @@
       "display": "survival_hard",
       "sort": "Descending",
       "displaytype": "Numeric",
-      "total": 3,
+      "total": 4,
       "entries": [
         {
           "rank": 1,
+          "steamid": "76561198128153858",
+          "score": 12,
+          "name": "Leg Rick",
+          "avatar": "https://avatars.steamstatic.com/0eb2c00a5c59ff7d535b4651728f5449907e5953_medium.jpg",
+          "profile": "https://steamcommunity.com/id/aaaaaxddda/"
+        },
+        {
+          "rank": 2,
           "steamid": "76561199143286508",
           "score": 5,
           "name": "Pepsi🔴🔵",
@@ -19,7 +27,7 @@
           "profile": "https://steamcommunity.com/id/jockefromthehell/"
         },
         {
-          "rank": 2,
+          "rank": 3,
           "steamid": "76561198375215128",
           "score": 4,
           "name": "Shai",
@@ -27,7 +35,7 @@
           "profile": "https://steamcommunity.com/id/Shxii/"
         },
         {
-          "rank": 3,
+          "rank": 4,
           "steamid": "76561198116216033",
           "score": 3,
           "name": "ash",
