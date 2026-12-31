@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T16:27:45.999Z",
+  "updated": "2026-12-31T21:42:18.407Z",
   "appid": 3612360,
   "boards": [
     {
@@ -54,19 +54,19 @@
       "entries": [
         {
           "rank": 1,
+          "steamid": "76561199143286508",
+          "score": 26,
+          "name": "Pepsi🔴🔵",
+          "avatar": "https://avatars.steamstatic.com/d60a4ea84eaf54426895be938a6512e182b3f515_medium.jpg",
+          "profile": "https://steamcommunity.com/id/jockefromthehell/"
+        },
+        {
+          "rank": 2,
           "steamid": "76561198116216033",
           "score": 18,
           "name": "ash",
           "avatar": "https://avatars.steamstatic.com/59a2aee5094b06bf032bc1d753890ed17ad202f7_medium.jpg",
           "profile": "https://steamcommunity.com/id/ashashyashley/"
-        },
-        {
-          "rank": 2,
-          "steamid": "76561199143286508",
-          "score": 16,
-          "name": "Pepsi🔴🔵",
-          "avatar": "https://avatars.steamstatic.com/d60a4ea84eaf54426895be938a6512e182b3f515_medium.jpg",
-          "profile": "https://steamcommunity.com/id/jockefromthehell/"
         },
         {
           "rank": 3,
@@ -115,7 +115,7 @@
           "steamid": "76561198964739572",
           "score": 4,
           "name": "ying",
-          "avatar": "https://avatars.steamstatic.com/a288b385c545d3367a4a1a93109d9bc3fdba03a0_medium.jpg",
+          "avatar": "https://avatars.steamstatic.com/14e91889f2adee523fb6c52fb4bfc5b3e62b60e8_medium.jpg",
           "profile": "https://steamcommunity.com/profiles/76561198964739572/"
         }
       ]
