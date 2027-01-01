@@ -1,3 +1,28 @@
+## A whole new look | 2027-01-01
+Happy New Year commanders!
+Red Sky got a big graphics overhaul. Almost everything on the battlefield has been redone, and big battles should run smoother too.
+
+### New graphics
+
+* **New tanks** for every class, with rolling tracks, and each faction has its own signature detail
+* **New turrets, garages, gates, bridges, crates and airport**
+* **New ground, water, walls and trees**, with smooth shorelines
+* **Faction emblems** on the flags
+* **New main menu backgrounds**
+* Prefer the old look? Turn on **Classic graphics** in the main menu under **Settings > Video**
+
+### Gameplay
+
+* **Camo nets** hide you until you shoot, get hit or an enemy gets too close
+* **The Vesper** now pass through Survival peacefully, unless you shoot one
+* **Clearer warnings:** artillery and boss circles show when the hit lands, and a Sniper's laser brightens just before it fires
+
+### Fixes
+
+* Much lighter night battles, in both the new and Classic graphics
+* Enemy tanks no longer get stuck behind big buildings as often
+* The **Impenetrable Fortress** achievement can now be unlocked
+
 ## The story begins: Prologue and Breakout | 2026-12-27
 
 The campaign now has a story. Every new game opens with a prologue, and the first mission has been rebuilt from the ground up. This playtest covers the prologue and Breakout: let us know what you think!
